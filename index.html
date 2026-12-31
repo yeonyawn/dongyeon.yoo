@@ -1,40 +1,427 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dongyeon Yoo</title>
-  <style>
-    body { max-width: 720px; margin: 0 auto; padding: 48px 20px; font-family: system-ui, sans-serif; line-height: 1.6; color: #222; }
-    h1 { margin-bottom: 0; }
-    h2 { margin-top: 40px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
-    a { color: #0b5cad; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============ 1. YOUR NAME IN THE BROWSER TAB AND SEARCH RESULTS ============ -->
+<title>Dongyeon Yoo</title>
+<meta name="description" content="Dongyeon Yoo is a Ph.D. student at KAIST. Her research explores how people share emotions when they interact.">
+
+<script>
+/* ============ 2. YOUR LINKS: type between the quotes ============
+   A button stays hidden while its value is empty ("").
+   email:    "dongyeon.yoo@kaist.ac.kr"
+   linkedin: "linkedin.com/in/dongyeonyoo"
+   cv:       upload a file named cv.pdf next to this index.html   */
+const SITE = {
+  email:    "name@example.com",
+  linkedin: "https://www.linkedin.com/",
+  cv:       "cv.pdf"
+};
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+
+<style>
+/* Design based on Odyssey Theme, (c) 2024 Treefarm Studio LLC, MIT License
+   https://github.com/treefarmstudio/odyssey-theme */
+:root {
+  /* One accent color. Change --theme-primary to restyle the whole site. */
+  --theme-primary: #1d4f8c; --theme-primary-hover: #163e6f; --theme-on-primary: #fff;
+  --theme-bg: #fff; --theme-on-bg: #15263a; --muted: #5a6878;
+  --line: #e1e7ed;
+  --theme-button-border-radius: 6px;
+  --theme-transition: .2s ease-in-out;
+  --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--theme-bg); color: var(--theme-on-bg); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2 { font-weight: 500; text-wrap: balance; }
+a { color: var(--theme-primary); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--theme-primary); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.container { width: min(1160px, 100% - 48px); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 30; background: #fff; padding: 8px 16px; }
+
+/* Buttons */
+.btn { background: #fff; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 20px; border: 1px solid #b9c7d6; border-radius: var(--theme-button-border-radius); color: var(--theme-primary); font: 500 16px/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--theme-transition), color var(--theme-transition); }
+.btn:hover, .btn.solid { border-color: var(--theme-primary); background: var(--theme-primary); color: var(--theme-on-primary); }
+.btn.solid:hover { background: var(--theme-primary-hover); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid transparent; transition: border-color var(--theme-transition); }
+.top.scrolled { border-color: var(--line); }
+.top .container { display: flex; align-items: center; gap: 28px; min-height: 72px; }
+.logo { margin-right: auto; font: 600 17px/1.2 var(--sans); color: inherit; text-decoration: none; }
+.top .link { font-size: 16px; color: var(--muted); text-decoration: none; }
+.top .link:hover { color: var(--theme-primary); }
+#menu { display: none; }
+
+/* Hero */
+.band { margin-bottom: 104px; }
+.hero > div { display: grid; grid-template: "name name" auto "role text" auto "btns text" 1fr / 5fr 6fr; column-gap: 72px; padding-block: 88px 0; }
+h1 { grid-area: name; font-size: clamp(48px, 9vw, 116px); line-height: 1; letter-spacing: -.045em; margin: 0 0 56px -.04em; }
+.role { grid-area: role; max-width: 23em; font-size: 20px; line-height: 1.45; color: var(--theme-primary); font-weight: 500; }
+.text { grid-area: text; }
+.intro { font-size: 20px; line-height: 1.6; }
+.intro + .intro { margin-top: 20px; }
+.hero .btns { grid-area: btns; align-content: start; margin-top: 32px; }
+
+/* Sections with side navigation */
+.layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 88px; }
+.toc ul { position: sticky; top: 112px; border-left: 1px solid var(--line); }
+.toc ul::before { content: ""; position: absolute; left: -1px; top: 0; width: 2px; height: var(--h, 0); background: var(--theme-primary); transform: translateY(var(--y, 0)); transition: transform .3s ease, height .3s ease; }
+.toc a { display: block; padding: 6px 0 6px 18px; color: var(--muted); font-size: 15px; line-height: 1.4; text-decoration: none; transition: color var(--theme-transition); }
+.toc a:hover { color: var(--theme-primary); }
+.toc a.on { color: var(--theme-primary); }
+main section { padding-bottom: 104px; }
+h2 { font-size: 32px; line-height: 1.2; letter-spacing: -.025em; margin-bottom: 24px; }
+h3 { font: 600 18px/1.45 var(--sans); letter-spacing: -.005em; text-wrap: pretty; }
+
+/* Research interests */
+.interests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.interests li { padding-top: 16px; border-top: 2px solid var(--theme-primary); font-weight: 500; line-height: 1.45; text-wrap: balance; }
+
+/* Entries */
+.entry { display: grid; grid-template-columns: 150px 1fr; gap: 4px 24px; padding: 26px 0; border-top: 1px solid var(--line); }
+.date { color: var(--muted); font-size: 15px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.where { color: var(--muted); font-size: 16px; }
+.entry p + p { margin-top: 4px; }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 28px; gap: 12px; border-radius: 6px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; align-self: start; height: 26px; font-size: 24px; font-weight: 400; line-height: 26px; text-align: center; color: var(--theme-primary); }
+details[open] summary::after { content: "−"; }
+summary:hover h3 { color: var(--theme-primary); }
+details ul { max-width: 44em; list-style: disc; padding: 12px 40px 0 20px; }
+details li { margin-bottom: 6px; }
+details li::marker { color: #9fb0c2; }
+
+h4 { margin: 22px 0 0; font: 600 17px/1.5 var(--sans); }
+h4 + ul { padding-top: 6px !important; }
+.award { color: var(--theme-primary); font-weight: 600; }
+
+/* Skills */
+.skills > div { display: grid; grid-template-columns: 220px 1fr; gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+
+footer { padding: 0 0 48px; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 1000px) {
+  .layout { display: block; }
+  #menu { display: inline-flex; }
+  .toc { display: none; position: fixed; inset: 73px 0 auto; z-index: 19; max-height: calc(100vh - 73px); overflow: auto; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 24px 20px; }
+  .toc.open { display: block; }
+  .toc ul { position: static; border: 0; }
+  .toc ul::before { display: none; }
+  .toc a { padding-block: 10px; font-size: 18px; }
+}
+@media (max-width: 860px) {
+  .band { margin-bottom: 72px; }
+  .hero > div { grid-template: "name" "role" "text" "btns" / 1fr; padding-top: 48px; }
+  h1 { margin-bottom: 24px; }
+  .text { margin-top: 24px; }
+}
+@media (max-width: 720px) {
+  .top .link { display: none; }
+  .top .container { gap: 8px; }
+  .top .btn { padding-inline: 14px; }
+  .logo { font-size: 17px; }
+  .interests { gap: 20px; }
+  .interests, .skills > div { grid-template-columns: 1fr; }
+  .entry { grid-template-columns: 1fr; }
+  details ul { padding-right: 0; }
+  main section { padding-bottom: 72px; }
+  .intro { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media print { .top, .toc, .btns { display: none !important; } .layout, .hero { display: block; min-height: 0; } }
+</style>
 </head>
 <body>
-  <h1>Dongyeon Yoo</h1>
-  <p>PhD Student, Graduate School of Digital Humanities and Social Sciences, KAIST</p>
+<a class="skip" href="#content">Skip to content</a>
 
-  <h2>About</h2>
-  <p>I am a PhD student at KAIST, advised by Professor Jiyoung Park. My research focuses on affective dynamics in social interaction.</p>
+<header class="top">
+  <div class="container">
+    <a class="logo" href="#top" data-name></a>
+    <a class="link" data-link="email">Email</a>
+    <a class="link" data-link="linkedin">LinkedIn</a>
+    <a class="btn" data-link="cv">View CV</a>
+    <button class="btn" id="menu" type="button" aria-expanded="false" aria-controls="toc">Menu</button>
+  </div>
+</header>
 
-  <h2>Research Interests</h2>
-  <ul>
-    <li>[Interest 1]</li>
-    <li>[Interest 2]</li>
-  </ul>
+<!-- ============ 3. YOUR CONTENT STARTS HERE: edit the text between the tags ============ -->
 
-  <h2>Publications</h2>
-  <ul>
-    <li>[Authors]. "[Paper title]." [Venue], [Year].</li>
-  </ul>
+<div class="band" id="top"><div class="container hero">
+  <div>
+    <h1 id="name">Dongyeon Yoo</h1>
+    <p class="role">Ph.D. Student, School of Digital Humanities and Computational Social Sciences, KAIST</p>
+    <div class="text">
+      <p class="intro">I am a Ph.D. student in the Culture and Affective Neuroscience Lab, advised by Professor Jiyoung Park. I study how people share emotions when they interact. I am particularly interested in how interpersonal affective dynamics, such as emotional synchrony, and intrapersonal ones shape each other, and what this means for well-being over time.</p>
+      <p class="intro">My current work combines physiological and self-report measures to look at these dynamics in different kinds of relationships, including those between mothers and children. I also hope to explore how they play out as more of our social lives move into digital spaces.</p>
+    </div>
+    <div class="btns">
+      <a class="btn solid" data-link="cv">View CV</a>
+      <a class="btn" data-link="email">Email me</a>
+      <a class="btn" data-link="linkedin">LinkedIn</a>
+    </div>
+  </div>
+</div></div>
 
-  <h2>Projects</h2>
-  <ul>
-    <li><strong>[Project name]</strong>: [One-sentence description]</li>
-  </ul>
+<div class="container layout">
+  <nav class="toc" id="toc" aria-label="Sections">
+    <ul>
+      <li><a href="#interests">Research interests</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#research">Research experience</a></li>
+      <li><a href="#presentations">Conference presentations</a></li>
+      <li><a href="#teaching">Teaching experience</a></li>
+      <li><a href="#service">Service and leadership</a></li>
+      <li><a href="#additional">Additional experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </nav>
 
-  <h2>Contact</h2>
-  <p><a href="mailto:you@example.com">you@example.com</a></p>
+  <main id="content">
+
+    <section id="interests">
+      <h2>Research interests</h2>
+      <ul class="interests">
+        <li>Social interaction</li>
+        <li>Interpersonal and intrapersonal affective dynamics</li>
+        <li>Technology-mediated communication</li>
+      </ul>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <p class="date">Mar 2025 – present</p>
+        <div><h3>Ph.D. in Digital Humanities and Computational Social Sciences</h3><p class="where">Korea Advanced Institute of Science and Technology (KAIST), Daejeon, Korea</p><p>Advisor: Professor Jiyoung Park</p><p>Culture and Affective Neuroscience Lab</p></div>
+      </div>
+      <div class="entry">
+        <p class="date">Feb 2025</p>
+        <div><h3>M.S. in Culture Technology</h3><p class="where">Korea Advanced Institute of Science and Technology (KAIST), Daejeon, Korea</p><p>Advisor: Professor Jeounghoon Kim</p><p>Cognitive Science Lab</p><p>Thesis: “Eye Tracking Studies of Emotion Recognition in Graphically-Generated Faces”</p></div>
+      </div>
+      <div class="entry">
+        <p class="date">May 2022</p>
+        <div><h3>B.S. in Technological Systems Management, <em>magna cum laude</em></h3><p class="where">Stony Brook University, Stony Brook, NY</p><p>Transferred from State University of New York, Korea (2017–2021)</p></div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research experience</h2>
+      <div class="entry">
+        <p class="date">Mar 2025 – present</p>
+        <details open>
+          <summary><div><h3>Graduate Researcher</h3><p class="where">Korea Advanced Institute of Science and Technology (KAIST), Daejeon, Korea</p><p>Advisor: Professor Jiyoung Park</p></div></summary>
+          <h4>Mixed emotional experiences in daily life: Does culture matter?</h4>
+          <ul>
+            <li>Led secondary analysis of daily diary data using network analysis to examine cultural differences in the association between mixed emotional experiences and daily well-being</li>
+            <li>Conducted literature review, co-designed analytic approach, and wrote preregistration</li>
+          </ul>
+          <h4>ERP Study on Social Norm Violation Sensitivity</h4>
+          <ul>
+            <li>Conducted literature review on the ERP paradigms to measure social norm violation sensitivity</li>
+            <li>Leading experiment and stimulus material design for upcoming ERP study with lab member</li>
+          </ul>
+          <h4>Mother-Child Dyadic Study on Language and Emotional Development in Early Childhood</h4>
+          <ul>
+            <li>Conducted literature review on the role of mother-child dyadic interaction in early emotional development</li>
+            <li>Contributing to experimental protocol design for a mother-child dyadic study</li>
+          </ul>
+        </details>
+      </div>
+      <div class="entry">
+        <p class="date">Jan – Feb 2025</p>
+        <details>
+          <summary><div><h3>Graduate Researcher</h3><p class="where">Korea Advanced Institute of Science and Technology (KAIST), Daejeon, Korea</p><p>PI: Professor Hyeongdong Park</p></div></summary>
+          <h4>XR HMD Customized Meditation APP Development Project Using Emotional and Physical Data</h4>
+          <ul>
+            <li>Conducted literature review on affect measurement tools and related psychometric scales</li>
+            <li>Drafted design recommendations for integrating real-time emotion assessment into VR environments, informing UI development for the project</li>
+          </ul>
+        </details>
+      </div>
+      <div class="entry">
+        <p class="date">Jul – Aug 2020</p>
+        <details>
+          <summary><div><h3>Undergraduate Research Assistant</h3><p class="where">State University of New York, Korea, Incheon, Korea (Remote)</p></div></summary>
+          <ul>
+            <li>Assisted Dr. Mark Whitaker’s NRF-funded Sustainability and Commodity Ecology Research Project, conducting literature reviews and producing impact assessment papers on the sustainability of materials used in packaging and adhesive applications</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="presentations">
+      <h2>Conference presentations</h2>
+      <div class="entry">
+        <p class="date">Feb 11–13, 2027</p>
+        <div><h3>The Social Motives Behind Daily Emotion Regulation Across Cultures</h3><p><strong>Yoo, D.</strong>, &amp; Park, J.</p><p class="where">Poster, Society for Personality and Social Psychology Annual Convention, Philadelphia, PA, United States</p></div>
+      </div>
+      <div class="entry">
+        <p class="date">Nov 28, 2026</p>
+        <div><h3>To Adjust or To Influence: The Social Motives Behind Daily Emotion Regulation Across Cultures</h3><p><strong>Yoo, D.</strong>, &amp; Park, J.</p><p class="where">Oral, Korean Society for Personality and Social Psychology Winter Conference, Seoul, Korea</p><p class="award">Outstanding Presentation Award</p></div>
+      </div>
+      <div class="entry">
+        <p class="date">Nov 28–29, 2025</p>
+        <div><h3>Mapping Daily Emotions: A Network Analysis of Cultural Patterns in Mixed Emotions</h3><p>Kim, S., <strong>Yoo, D.</strong>, Choi, Y., Na, J., &amp; Park, J.</p><p class="where">Oral, Korean Society for Personality and Social Psychology Winter Conference, Busan, Korea</p><p class="award">Outstanding Presentation Award</p></div>
+      </div>
+      <div class="entry">
+        <p class="date">Feb 12–14, 2025</p>
+        <div><h3>Eye-Tracking Studies of Emotion Recognition in Graphically-Generated Faces</h3><p><strong>Yoo, D.</strong>, &amp; Kim, J.</p><p class="where">Oral, 2025 Annual Conference of the Korean Society for Cognitive and Biological Psychology, Gwangju, Korea</p></div>
+      </div>
+      <div class="entry">
+        <p class="date">Feb 1–3, 2024</p>
+        <div><h3>An Eye-Tracking Study on Emotion Recognition of Avatar’s Facial Expressions</h3><p><strong>Yoo, D.</strong>, &amp; Kim, J.</p><p class="where">Poster, 2024 Annual Conference of the Korean Society for Cognitive and Biological Psychology, Seoul, Korea</p></div>
+      </div>
+      <div class="entry">
+        <p class="date">Nov 1–3, 2023</p>
+        <div><h3>“GET OUT”: An Acoustic Cue-Based Audio Game for Enhancing Hearing Sensitivity</h3><p>Oh, H., <strong>Yoo, D.</strong>, Jeong, M., Choi, Y., &amp; Kim, S.</p><p class="where">Poster, 2023 Fall Conference of the Acoustical Society of Korea, Busan, Korea</p></div>
+      </div>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching experience</h2>
+      <div class="entry">
+        <p class="date">Fall 2025</p>
+        <details>
+          <summary><div><h3>Undergraduate Research Program Teaching Assistant</h3><p class="where">Korea Advanced Institute of Science and Technology (KAIST), Daejeon, Korea</p><p>Advisor: Professor Jiyoung Park</p></div></summary>
+          <ul>
+            <li>Mentored undergraduate student on the research project titled “Mixed Emotions and Long-term Health Across Cultures: A Multilevel Network Analysis”</li>
+            <li>Provided guidance on network analysis and statistical methods (Python, R)</li>
+            <li>Mentee presented at Korean Society for Personality and Social Psychology Winter Conference (2025)</li>
+          </ul>
+        </details>
+      </div>
+      <div class="entry">
+        <p class="date">Fall – Winter 2022</p>
+        <details>
+          <summary><div><h3>Teaching Assistant</h3><p class="where">Korea Advanced Institute of Science and Technology (KAIST), Daejeon, Korea</p><p>Instructor: Professor Jeounghoon Kim</p></div></summary>
+          <ul>
+            <li>Introduction to Psychology (Fall 2022, Winter 2022)</li>
+            <li>Vision, Brain, and Art (Fall 2022)</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="service">
+      <h2>Service and leadership</h2>
+      <div class="entry">
+        <p class="date">Fall 2025</p>
+        <details>
+          <summary><div><h3>Graduate Student Representative</h3><p class="where">Graduate School of Digital Humanities and Computational Social Sciences, Korea Advanced Institute of Science and Technology (KAIST), Daejeon, Korea</p></div></summary>
+          <ul>
+            <li>Represented students in departmental affairs and coordinated communication between students and faculty</li>
+            <li>Organized and supported departmental events, including DHCSS Networking Day and LACS Happy Hour</li>
+          </ul>
+        </details>
+      </div>
+      <div class="entry">
+        <p class="date">Jun 2025</p>
+        <details>
+          <summary><div><h3>Student Assistant, KAIST-MIT Convergence Conference</h3><p class="where">Korea Advanced Institute of Science and Technology (KAIST), Daejeon, Korea</p></div></summary>
+          <ul>
+            <li>Coordinated travel and accommodation for international speakers</li>
+            <li>Managed venue logistics and on-site event operations</li>
+            <li>Supported organizing committee with administrative tasks</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="additional">
+      <h2>Additional experience</h2>
+      <div class="entry">
+        <p class="date">Jul 2021</p>
+        <details>
+          <summary><div><h3>Journalism Summer Intern</h3><p class="where">Korea JoongAng Daily, Seoul, Korea (Remote)</p></div></summary>
+          <ul>
+            <li>Researched and wrote a news article on ESG management trends and consumer behavior in Korea, published in Korea JoongAng Daily in November 2021 (<a href="https://koreajoongangdaily.joins.com/2021/11/26/englishStudy/journalism%20internship/SUNY2021-ESG-could-be-more-than-an-investment-philosophy/20211126111658485.html" target="_blank" rel="noopener noreferrer">read the article</a>)</li>
+          </ul>
+        </details>
+      </div>
+      <div class="entry">
+        <p class="date">Jan – Jul 2021</p>
+        <details>
+          <summary><div><h3>Student Volunteer</h3><p class="where">UN Office for Disaster Risk Reduction ONEA-GETI, Incheon, Korea (Remote)</p></div></summary>
+          <ul>
+            <li>Assisted in developing Excel-based assessment tool for the MCR2030 Disaster Resilience Scorecard</li>
+            <li>Translated UNDRR publications, including annual reports, newsletters, and School Safety Programme materials (English ↔ Korean)</li>
+          </ul>
+        </details>
+      </div>
+      <div class="entry">
+        <p class="date">Feb 2018</p>
+        <details>
+          <summary><div><h3>Event Officer, Broadcast Training Programme</h3><p class="where">Olympic Broadcasting Services, PyeongChang 2018 Olympic Winter Games, Gangneung, Korea</p></div></summary>
+          <ul>
+            <li>Supported international broadcasters at the International Broadcasting Center information desk and assisted with daily operational briefings</li>
+            <li>Facilitated communications between broadcasting teams in a fast-paced, multilingual environment</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><h3>Languages</h3><p>Korean, English</p></div>
+        <div><h3>Programming</h3><p>Python, MATLAB, Excel VBA, Java</p></div>
+        <div><h3>Statistical software</h3><p>R, SPSS</p></div>
+        <div><h3>Experiment software</h3><p>PsychoPy, Tobii Pro Lab</p></div>
+        <div><h3>Design and media</h3><p>Adobe Creative Suite (Photoshop, Illustrator, Premiere Pro, XD), Figma</p></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer><div class="container">© <span id="year"></span> <span data-name></span></div></footer>
+
+<!-- ============ CONTENT ENDS HERE: nothing below needs editing ============ -->
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* Name and links */
+$$('[data-name]').forEach(e => e.textContent = $('#name').textContent);
+$('#year').textContent = new Date().getFullYear();
+$$('[data-link]').forEach(a => {
+  const k = a.dataset.link, v = SITE[k];
+  if (!v) { a.hidden = true; return; }
+  a.href = k === 'email' ? 'mailto:' + v : v;
+  if (k !== 'email') { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+});
+/* Hide CV buttons until the file has been uploaded */
+if (SITE.cv && location.protocol.startsWith('http'))
+  fetch(SITE.cv, { method: 'HEAD' }).then(r => { if (r.status === 404) $$('[data-link=cv]').forEach(a => a.hidden = true); }).catch(() => {});
+/* Header, menu, current section */
+const toc = $('#toc'), menu = $('#menu'), links = $$('a', toc);
+const setMenu = o => { toc.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; };
+menu.onclick = () => setMenu(!toc.classList.contains('open'));
+links.forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && toc.classList.contains('open')) { setMenu(false); menu.focus(); } });
+function onScroll() {
+  $('.top').classList.toggle('scrolled', scrollY > 8);
+  let cur = null;
+  links.forEach(a => { if ($(a.getAttribute('href')).getBoundingClientRect().top < innerHeight * .35) cur = a; });
+  if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) cur = links[links.length - 1];
+  links.forEach(a => { a.classList.toggle('on', a === cur); a === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  const ul = $('ul', toc);
+  ul.style.setProperty('--h', cur ? cur.offsetHeight + 'px' : 0);
+  if (cur) ul.style.setProperty('--y', cur.offsetTop + 'px');
+}
+addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+</script>
 </body>
 </html>
